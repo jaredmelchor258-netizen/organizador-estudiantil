@@ -1,0 +1,70 @@
+* { box-sizing: border-box; }
+:root {
+  --azul: #183b65;
+  --azul-claro: #eaf2fb;
+  --fondo: #f3f6fa;
+  --texto: #243247;
+  --muted: #69788c;
+  --verde: #18845b;
+}
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+  line-height: 1.5;
+}
+.contenedor { width: min(920px, calc(100% - 32px)); margin: 0 auto; }
+.encabezado {
+  padding: 48px 0;
+  color: white;
+  background: linear-gradient(120deg, #183b65, #2875a8);
+}
+.encabezado h1 { margin: 4px 0 8px; font-size: clamp(2rem, 5vw, 3rem); }
+.encabezado p { max-width: 650px; margin-bottom: 0; }
+.etiqueta { font-size: .75rem; letter-spacing: .14em; font-weight: bold; opacity: .8; }
+.principal { display: grid; gap: 22px; padding: 28px 0 48px; }
+.panel {
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(28, 49, 75, .07);
+}
+h2 { margin: 0 0 16px; font-size: 1.25rem; }
+label { display: block; margin: 12px 0 6px; font-weight: 700; font-size: .9rem; }
+input, select {
+  width: 100%; padding: 12px; border: 1px solid #ccd6e2;
+  border-radius: 9px; font: inherit; background: white; color: var(--texto);
+}
+input:focus, select:focus { outline: 2px solid #8dbce7; border-color: #2875a8; }
+.campos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+button {
+  border: 0; border-radius: 9px; padding: 12px 18px; margin-top: 18px;
+  background: var(--azul); color: white; font-weight: bold; cursor: pointer;
+}
+button:hover { filter: brightness(1.12); }
+.barra-lista { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.barra-lista h2 { margin-bottom: 2px; }
+.resumen { color: var(--muted); margin: 0; font-size: .9rem; }
+.barra-lista select { max-width: 170px; }
+.lista-tareas { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
+.tarea {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  border: 1px solid #e1e8f0; border-radius: 11px; padding: 14px;
+}
+.tarea-info { min-width: 0; }
+.tarea-info strong { display: block; overflow-wrap: anywhere; }
+.detalle { color: var(--muted); font-size: .85rem; }
+.tarea.completada strong { text-decoration: line-through; color: var(--muted); }
+.acciones { display: flex; gap: 7px; flex-shrink: 0; }
+.acciones button { margin: 0; padding: 8px 10px; font-size: .8rem; }
+.acciones .eliminar { background: #a8323e; }
+.acciones .terminar { background: var(--verde); }
+.vacio { color: var(--muted); text-align: center; padding: 20px 0 4px; }
+footer { text-align: center; color: var(--muted); padding: 0 16px 24px; font-size: .85rem; }
+@media (max-width: 600px) {
+  .campos { grid-template-columns: 1fr; gap: 0; }
+  .barra-lista { align-items: flex-start; flex-direction: column; }
+  .barra-lista select { max-width: none; }
+  .tarea { align-items: flex-start; flex-direction: column; }
+}
